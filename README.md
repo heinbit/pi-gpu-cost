@@ -90,7 +90,7 @@ number your electricity bill uses. Examples:
 | €0.282 / kWh (DE) | `0.282`      | `"€"` or `"EUR"`    |
 | $0.16 / kWh (US)  | `0.16`       | `"$"` or `"USD"`    |
 | £0.30 / kWh (UK)  | `0.30`       | `"GBP"`             |
-| 28.2 ct / kWh     | `0.0282`     | `"€"`               |
+| 28.2 ct / kWh     | `0.282`      | `"€"`               |
 
 Both work: ISO 4217 codes (`EUR`, `USD`, `GBP`, `JPY`, `PLN`, …) are
 converted to their symbol; any other string (`"€"`, `"kr"`, `"fr"`) is
@@ -125,8 +125,10 @@ Config is resolved in this order (first hit wins):
   ticks extrapolate at the last known wattage for up to 30 s, so brief hiccups
   don't undercount.
 - **Multi-GPU:** power and VRAM are summed across GPUs, utilization is the max.
-- **`idleWatts`:** set it to your idle draw (e.g. `25`) if you only want the cost
-  attributable to active work, not the baseline.
+- **`idleWatts`:** set it to the idle draw reported by `nvidia-smi` (e.g. `25`) to
+  estimate the GPU cost above that baseline. For multiple GPUs, use their combined idle draw.
+- **Whole-PC cost:** use a [plug-in meter](https://www.ministryofgaming.com/blog/gaming-pc-electricity)
+  to measure wall energy over the same session if you want to include the rest of the PC and power-supply losses.
 
 ## Data
 
